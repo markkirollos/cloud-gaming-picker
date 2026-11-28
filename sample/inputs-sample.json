@@ -1,0 +1,26 @@
+[
+  {
+    "label": "مصر / ويندوز / لعبة من Steam / 30 ميجابت / كابل",
+    "country": "Egypt",
+    "dev": "win",
+    "own": "pcstore",
+    "mbps": 30,
+    "conn": "wired"
+  },
+  {
+    "label": "ألمانيا / ويندوز / لعبة من Steam / 50 ميجابت / كابل",
+    "country": "Germany",
+    "dev": "win",
+    "own": "pcstore",
+    "mbps": 50,
+    "conn": "wired"
+  },
+  {
+    "label": "مصر / أندرويد / لعبة PlayStation / 20 ميجابت / داتا",
+    "country": "Egypt",
+    "dev": "android",
+    "own": "ps",
+    "mbps": 20,
+    "conn": "mobile"
+  }
+]

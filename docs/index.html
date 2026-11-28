@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>مُختار الألعاب السحابية | cloud-gaming-picker</title>
+<style>:root{--bg:#f6f4ef;--card:#fff;--ink:#1d2b2a;--mut:#667;--pri:#0f766e;--pri2:#0b5a54;--acc:#e08a1e;--line:#dcd8cc;--bad:#b3261e;--ok:#2e7d32}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 'Noto Kufi Arabic',Tahoma,'Segoe UI',Arial,sans-serif}
+header{background:var(--pri);color:#fff;padding:18px 24px}
+header h1{margin:0;font-size:24px}header p{margin:2px 0 0;opacity:.85;font-size:14px}
+main{max-width:1180px;margin:18px auto;padding:0 16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:16px}
+.card h2{margin:0 0 10px;font-size:18px;color:var(--pri2)}
+.grid{display:grid;gap:14px}.g2{grid-template-columns:1fr 1fr}.g3{grid-template-columns:repeat(3,1fr)}.g4{grid-template-columns:repeat(4,1fr)}
+@media(max-width:800px){.g2,.g3,.g4{grid-template-columns:1fr}}
+label{display:block;font-size:14px;color:var(--mut);margin-bottom:3px}
+input,textarea,select{width:100%;font:inherit;font-size:15px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--ink)}
+textarea{min-height:150px;resize:vertical}
+button{font:inherit;font-size:15px;cursor:pointer;border:0;border-radius:8px;padding:9px 16px;background:var(--pri);color:#fff}
+button:hover{background:var(--pri2)}button.sec{background:#e9e6dc;color:var(--ink)}button.sec:hover{background:#dcd8cc}
+.bar{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{border:1px solid var(--line);padding:6px 8px;text-align:right;vertical-align:top}
+th{background:#eef3f1;color:var(--pri2)}
+td input{padding:4px 6px;font-size:14px}
+.kpi{background:#eef3f1;border-radius:10px;padding:10px 14px}.kpi b{display:block;font-size:22px;color:var(--pri2)}.kpi span{font-size:13px;color:var(--mut)}
+.note{background:#fff6e5;border:1px solid #f0d9a6;border-radius:8px;padding:8px 12px;font-size:14px}
+.warn{color:var(--bad)}.ok{color:var(--ok)}.tag{display:inline-block;font-size:12px;padding:1px 8px;border-radius:99px;background:#e9e6dc;margin-inline-start:6px}
+.tag.have{background:#d9efe0;color:#1b5e20}.tag.miss{background:#fde2df;color:var(--bad)}.tag.guess{background:#fff0cc;color:#8a5a00}
+footer{max-width:1180px;margin:0 auto 30px;padding:0 16px;color:var(--mut);font-size:13px}
+.ltr{direction:ltr;text-align:left}
+.chk{display:flex;gap:8px;align-items:flex-start;margin:4px 0;color:var(--ink);font-size:15px}.chk input{width:auto;margin-top:7px}
+@media print{header,.noprint{display:none!important}body{background:#fff}.card{border:0}}
+
+.svc{border-inline-start:6px solid var(--line)}.svc.ok{border-inline-start-color:var(--ok)}.svc.maybe{border-inline-start-color:var(--acc)}.svc.no{border-inline-start-color:var(--bad)}
+.badge{display:inline-block;padding:2px 12px;border-radius:99px;font-size:13px;font-weight:700;margin-inline-start:8px}
+.badge.ok{background:#d9efe0;color:#1b5e20}.badge.maybe{background:#fff0cc;color:#8a5a00}.badge.no{background:#fde2df;color:var(--bad)}
+.row{display:grid;grid-template-columns:150px 1fr;gap:6px;padding:4px 0;border-top:1px dashed var(--line);font-size:15px}.row b{color:var(--pri2)}
+details{margin-top:8px}summary{cursor:pointer;color:var(--pri2);font-weight:700}
+.src{font-size:12px;color:var(--mut);direction:ltr;text-align:left;word-break:break-all}
+.banner{background:#e8f1ff;border:1px solid #b9d2f5;border-radius:10px;padding:12px 16px;font-size:15px}
+</style></head><body>
+<header><h1>مُختار الألعاب السحابية</h1><p>Cloud Gaming Picker — أنهي خدمة سحابية تشتغل في بلدك على جهازك؟ (كمبيوتر أولًا)</p></header>
+<main>
+<div class="banner"><b>اللعبة بتشتغل على سيرفر بعيد، مش على جهازك.</b> الخدمات السحابية بتبعتلك فيديو للعبة وإنت بتبعتلها حركات الكنترول. جهازك بيعرض ويستقبل بس. يعني مفيش "لعبة بتتثبّت وتشتغل على الموبايل" هنا، والأداة دي مش بتقول كده لأي لعبة. الخدمات اللي بتغطيها: GeForce NOW و Xbox Cloud Gaming و Boosteroid و Amazon Luna و PlayStation Plus Premium (البث السحابي).</div>
+<div class="card" style="margin-top:14px"><h2>١) بياناتك</h2><div class="grid g3">
+<div><label for="game">اسم اللعبة (اختياري)</label><input id="game" placeholder="مثال: لعبة مغامرات"></div>
+<div><label for="own">اللعبة دي معاك منين؟</label><select id="own"><option value="pcstore">عندي أو هشتريها من Steam / Epic / Ubisoft</option><option value="gamepass">من Xbox أو Game Pass</option><option value="ps">لعبة PlayStation (بلايستيشن)</option><option value="f2p">لعبة مجانية (free-to-play)</option><option value="none">لسه مش عارف</option></select></div>
+<div><label for="dev">جهازك</label><select id="dev"><option value="win">كمبيوتر أو لاب توب ويندوز</option><option value="mac">ماك (Mac)</option><option value="chromebook">Chromebook</option><option value="linux">لينكس</option><option value="android">موبايل أو تابلت أندرويد</option><option value="ios">آيفون أو آيباد</option></select></div>
+<div><label for="country">بلدك</label><select id="country"></select></div>
+<div><label for="mbps">سرعة النت (ميجابت/ث) تحميل</label><input id="mbps" type="number" min="0" value="30"></div>
+<div><label for="conn">نوع الاتصال</label><select id="conn"><option value="wired">كابل (Ethernet)</option><option value="wifi5">واي فاي 5GHz</option><option value="wifi24">واي فاي 2.4GHz</option><option value="mobile">داتا موبايل</option></select></div></div>
+<div class="bar noprint"><button id="go">اعرض الخدمات</button><button class="sec" id="reset">رجّع الافتراضي (مصر / ويندوز)</button></div></div>
+<div id="out" style="display:none"><div class="card"><h2>٢) النتيجة</h2><p id="sum" class="note"></p><p id="own-note" style="font-size:14px"></p></div><div id="cards"></div>
+<div class="card"><h2>الأسئلة اللي الأداة مش قادرة تجاوب عليها بدون إنترنت</h2><ul style="margin:0"><li>هل لعبة معينة موجودة عند الخدمة دي دلوقتي؟ الكتالوجات بتتغير باستمرار، فاستخدم صفحة الكتالوج الرسمية لكل خدمة (الروابط في الكروت).</li><li>زمن الاستجابة الحقيقي (latency) من بيتك لأقرب سيرفر: بيتقاس بس من داخل كل خدمة وقت التشغيل. NVIDIA مثلًا بتطلب أقل من ٨٠ ملي ثانية لأقرب مركز بيانات.</li><li>السعر بعملة بلدك: الأسعار المكتوبة هنا بالدولار أو اليورو زي ما اتنشرت، وممكن تختلف عندك.</li></ul></div></div>
+</main>
+<footer>تعمل بدون إنترنت. البيانات اتراجعت يدويًا من الصفحات الرسمية يوم <span id="chk"></span>. المصدر مكتوب تحت كل معلومة. القوائم والأسعار بتتغير: راجع الرابط الرسمي قبل أي اشتراك. الأداة مش بتشتري ولا بتشترك في حاجة. رخصة MIT.</footer>
+<script>
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function download(name,text,mime,bom){const b=new Blob([(bom?'\uFEFF':'')+text],{type:(mime||'text/plain')+';charset=utf-8'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},4000)}
+function copyText(t,btn){const done=()=>{if(btn){const o=btn.textContent;btn.textContent='تم النسخ ✓';setTimeout(()=>btn.textContent=o,1400)}};
+ if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(done,()=>fb())}else fb();
+ function fb(){const x=document.createElement('textarea');x.value=t;document.body.appendChild(x);x.select();let ok=false;try{ok=document.execCommand('copy')}catch(e){}x.remove();if(ok)done();else if(btn){const o=btn.textContent;btn.textContent='تعذّر النسخ، انسخ يدويًا';setTimeout(()=>btn.textContent=o,2000)}}}
+function readFile(file,cb){const r=new FileReader();r.onload=()=>cb(r.result);r.readAsText(file,'utf-8')}
+
+//CORE-START
+const CHECKED='2026-11-28';
+const GFN=["Åland (Finland)", "Albania", "Andorra", "Anguilla", "Austria", "Bahamas", "Barbados", "Belgium", "Bermuda", "Bosnia and Herzegovina", "British Virgin Islands", "Bulgaria", "Canada", "Canary Islands (Spain)", "Cayman Islands", "Croatia", "Cyprus", "Czechia (Czech Republic)", "Denmark", "Dominica", "Dominican Republic", "El Salvador", "Estonia", "Faroe Islands", "Finland", "France", "Germany", "Gibraltar", "Greece", "Greenland", "Guadeloupe", "Guatemala", "Guernsey", "Honduras", "Hungary", "Iceland", "India", "Ireland", "Isle of Man", "Israel", "Italy", "Japan", "Jamaica", "Jersey", "Latvia", "Liechtenstein", "Luxembourg", "Malta", "Martinique", "Mexico", "Monaco", "Mongolia", "Montenegro", "Montserrat", "Morocco", "Netherlands", "North Macedonia", "Norway", "Poland", "Portugal", "Puerto Rico", "Republic of Lithuania", "Romania", "Saint Barthélemy", "Saint Pierre and Miquelon", "Serbia", "Slovakia", "Slovenia", "Spain", "Sweden", "Switzerland", "Trinidad and Tobago", "Tunisia", "Turks and Caicos Islands", "U.S. Virgin Islands", "Ukraine", "United Kingdom", "United States"];
+const GFN_PARTNER={'South Korea':'GFN.CO.KR','Taiwan':'Taiwan Mobile','Hong Kong':'Taiwan Mobile','Philippines':'Taiwan Mobile','Cyprus':'GAME+','Australia':'Cloud.GG','New Zealand':'Cloud.GG','Argentina':'ABYA','Brazil':'ABYA','Chile':'ABYA','Paraguay':'ABYA','Uruguay':'ABYA','Malaysia':'Yes','Armenia':'GFN.AM','Azerbaijan':'GFN.AM','Georgia':'GFN.AM','Kazakhstan':'GFN.AM','Moldova':'GFN.AM','Uzbekistan':'GFN.AM','South Africa':'rain','Turkey':'GAME+'};
+const XBOX=['Argentina','Australia','Austria','Belgium','Brazil','Canada','Czech Republic','Denmark','Finland','France','Germany','Hungary','India','Ireland','Italy','Japan','Mexico','Netherlands','New Zealand','Norway','Poland','Portugal','Slovakia','South Korea','Spain','Sweden','Switzerland','United Kingdom','United States'];
+const LUNA=['United States','United Kingdom','Canada','Germany','France','Italy','Spain','Austria','Poland','Netherlands','Belgium','Sweden','Portugal','Luxembourg'];
+const PS=['United States','Canada','Japan','United Kingdom','France','Germany','Italy','Portugal','Spain','Belgium','Netherlands','Denmark','Sweden','Finland','Norway','Luxembourg','Austria','Switzerland','Ireland','Bulgaria','Croatia','Cyprus','Czech Republic','Greece','Hungary','Malta','Poland','Romania','Slovakia','Slovenia'];
+const BOOST_BEST=['Austria','Belgium','Bulgaria','Croatia','Cyprus','Czech Republic','Denmark','Finland','France','Germany','Greece','Hungary','Ireland','Italy','Netherlands','Norway','Poland','Portugal','Romania','Slovakia','Slovenia','Spain','Sweden','Switzerland','United Kingdom','Canada','United States','Brazil','Ukraine','Serbia','Luxembourg','Malta','Estonia','Latvia','Lithuania','Iceland'];
+const ARAB={'Egypt':'مصر','Saudi Arabia':'السعودية','United Arab Emirates':'الإمارات','Kuwait':'الكويت','Qatar':'قطر','Bahrain':'البحرين','Oman':'عُمان','Jordan':'الأردن','Lebanon':'لبنان','Iraq':'العراق','Libya':'ليبيا','Algeria':'الجزائر','Morocco':'المغرب','Tunisia':'تونس','Sudan':'السودان','Turkey':'تركيا'};
+const norm=n=>n.replace(/^Czechia.*/,'Czech Republic').replace(/^Republic of Lithuania/,'Lithuania').replace(/ \(.*\)$/,'');
+const GFNSET=GFN.map(norm);
+function allCountries(){const s=new Set([...GFNSET,...Object.keys(GFN_PARTNER),...XBOX,...LUNA,...PS,...BOOST_BEST,...Object.keys(ARAB)]);return [...s].sort((a,b)=>a.localeCompare(b))}
+const DEVICES={win:'كمبيوتر ويندوز',mac:'ماك',chromebook:'Chromebook',linux:'لينكس',android:'أندرويد',ios:'آيفون / آيباد'};
+const SVC=[
+{id:'gfn',name:'NVIDIA GeForce NOW',
+ country:c=>GFNSET.includes(c)?['yes','في قايمة NVIDIA الرسمية للدول المدعومة']:(GFN_PARTNER[c]?['partner','متاحة من خلال شريك رسمي ('+GFN_PARTNER[c]+') مش من NVIDIA مباشرة']:['no','مش في قايمة NVIDIA ولا في قايمة شركائها']),
+ device:d=>({win:'yes',mac:'yes',chromebook:'yes',linux:'yes',android:'yes',ios:'yes'}[d]),devNote:'ويندوز 10 (64 بت) أو أحدث، ماك 10.15+، Chromebook (4GB RAM)، لينكس، المتصفح، أندرويد، iOS',
+ min:15,mid:25,speedNote:'NVIDIA بتطلب ١٥ ميجابت لـ 720p/60 و٢٥ ميجابت لـ 1080p/60، ولازم زمن استجابة أقل من ٨٠ ملي ثانية لأقرب مركز بيانات، وبتوصي بكابل أو واي فاي 5GHz.',
+ buy:'اشتراك: مجاني (بإعلانات وطابور) أو Performance أو Ultimate. الأعضاء المدفوعين ليهم ١٠٠ ساعة شهريًا (حتى ١٥ ساعة بتترحّل). في كمان "Day Pass" لمدة ٢٤ ساعة.',
+ price:'الأسعار الأمريكية اللي اتنشرت (مصدر خارجي، أكتوبر 2026): Performance ‎$9.99/شهر، Ultimate ‎$19.99/شهر. الصفحة الرسمية للأسعار بتتحمّل ديناميكيًا وماقدرتش أقراها، فراجع سعر بلدك.',
+ games:'بتشغّل ألعاب PC اللي عندك في مكتباتك (مثل Steam/Epic) لو اللعبة مدعومة عندهم، وألعاب مجانية. مفيش "كل ألعاب PC": لازم تكون في قايمتهم.',
+ gameFor:o=>({pcstore:'good',f2p:'good',none:'ok',gamepass:'no',ps:'no'}[o]),
+ links:[['صفحة الخدمة','https://www.nvidia.com/en-us/geforce-now/'],['متطلبات النظام','https://www.nvidia.com/en-us/geforce-now/system-reqs/'],['قايمة الدول','https://nvidia.custhelp.com/app/answers/detail/a_id/5023'],['الأسئلة الشائعة','https://www.nvidia.com/en-us/geforce-now/faq/']],
+ steps:['افتح صفحة GeForce NOW الرسمية (الرابط في الكارت) واعمل حساب NVIDIA.','اختار العضوية المجانية للتجربة. العضوية المدفوعة اختيارية وتتشترى من الموقع الرسمي بموافقتك.','نزّل تطبيق ويندوز/ماك أو افتح الخدمة من المتصفح (Chrome أو Edge).','سجّل دخول، وبعدين اربط حساب المتجر اللي عندك فيه اللعبة (Steam مثلًا) من داخل التطبيق.','دوّر على اللعبة في المكتبة. لو مش موجودة، يبقى مش مدعومة حاليًا.','شغّل اللعبة، وجرّب أول جلسة بالكنترول أو الكيبورد والماوس.']},
+{id:'xbox',name:'Xbox Cloud Gaming (Game Pass)',
+ country:c=>XBOX.includes(c)?['yes','في قايمة الـ٢٩ دولة المتاحة (القايمة منقولة من مصدر بيقتبس من Microsoft، وصفحة Xbox الرسمية للدول ماتحمّلتش معايا)']:['no','مش في قايمة الدول المتاحة (٢٩ دولة)'],
+ device:d=>({win:'yes',mac:'yes',chromebook:'check',linux:'check',android:'yes',ios:'yes'}[d]),devNote:'تطبيق Xbox على ويندوز أو متصفح Edge/Chrome على ويندوز وماك ولينكس، وأجهزة تانية. القايمة الكاملة في xbox.com/cloud-devices (ماتحمّلتش معايا).',
+ min:10,mid:20,speedNote:'رقم ١٠ ميجابت من مصدر خارجي مش من Microsoft مباشرة. راجع صفحة الدعم.',
+ buy:'اشتراك Game Pass بيدّي ساعات سحابية شهريًا: Essential ٥ ساعات، Premium ١٠، Ultimate ١٥. تقدر كمان تشتري ساعات سحابية لوحدها، أو تلعب مجانًا بإعلانات (مع حدود للجلسة).',
+ price:'أسعار أمريكية منشورة في الإعلام (سبتمبر 2026): Essential ‎$9.99، Premium ‎$14.99 شهريًا. مش لقيت سعر رسمي أقدر أقراه، فراجع xbox.com.',
+ games:'ألعاب Game Pass اللي بتدعم السحابة، وألعاب مجانية، وألعاب مختارة تكون شاريها.',
+ gameFor:o=>({gamepass:'good',f2p:'good',pcstore:'no',ps:'no',none:'ok'}[o]),
+ links:[['صفحة الخدمة','https://www.xbox.com/en-US/cloud-gaming'],['Game Pass','https://www.xbox.com/en-US/xbox-game-pass']],
+ steps:['افتح xbox.com/play من Edge أو Chrome، أو نزّل تطبيق Xbox على ويندوز.','سجّل دخول بحساب Microsoft.','تأكد إن في ساعات سحابية (من Game Pass أو مشتراة) أو اختار اللعب المجاني بإعلانات.','اختار لعبة عليها علامة السحابة.','وصّل كنترول Xbox أو DualSense بكابل أو بلوتوث، أو العب بالكيبورد والماوس في الألعاب اللي بتدعمهم (Edge/Chrome).','شغّل اللعبة وراقب الساعات المتبقية.']},
+{id:'boost',name:'Boosteroid',
+ country:c=>BOOST_BEST.includes(c)?['yes','Boosteroid بتقول إن أداءها الأفضل في أوروبا وأمريكا الشمالية والبرازيل']:['unclear','Boosteroid ما بتنشرش قايمة دول رسمية، وبتقول إن الأداء الأفضل في أوروبا وأمريكا الشمالية والبرازيل. بلدك مش مذكور، فالخدمة ممكن تفتح بس جودتها غير مضمونة.'],
+ device:d=>({win:'yes',mac:'yes',linux:'yes',android:'yes',ios:'check',chromebook:'check'}[d]),devNote:'ويندوز وماك ولينكس (متطلبات عامة لكل المنصات: معالج 64 بت و٤GB رام وكارت شاشة بيدعم فك H.264)، وموبايل. المتصفح مفضّل Chrome أو Edge.',
+ min:14,mid:25,speedNote:'Boosteroid بتطلب ١٤ ميجابت ثابتة كحد أدنى، و١٥ لـ Full HD/60، و٢٥ للأفضل.',
+ buy:'اشتراك شهري أو سنوي (من غير حد ساعات حسب صفحة Boosteroid الرئيسية).',
+ price:'Ultra من ‎€7.49/شهر (اشتراك سنوي)، Ultra Pro من ‎€11.24/شهر (٦ شهور أو سنوي) حسب صفحة Boosteroid الرسمية. Ultra Pro بيدّيك اختيار السيرفر يدويًا.',
+ games:'بتشغّل ألعاب PC. ربط حساب اللعبة والألعاب المدعومة بتختلف: راجع كتالوج Boosteroid الرسمي.',
+ gameFor:o=>({pcstore:'good',f2p:'ok',none:'ok',gamepass:'no',ps:'no'}[o]),
+ links:[['صفحة الخدمة','https://boosteroid.com/'],['فين الخدمة متاحة','https://help.boosteroid.com/en/content/where-is-the-service-available'],['الخطط','https://help.boosteroid.com/en/content/what-tariff-plans-do-you-have'],['متطلبات النت','https://help.boosteroid.com/en/content/internet-connection-requirements']],
+ steps:['افتح boosteroid.com وشوف صفحة "فين الخدمة متاحة" الأول.','اعمل حساب وجرّب الاتصال (فيه أيقونة Speedtest فوق على اليمين للتأكد من الاتصال بالسيرفرات).','نزّل التطبيق أو افتح الخدمة من المتصفح (Chrome/Edge).','اختار خطة (Ultra مثلًا) من الموقع الرسمي بموافقتك.','اربط حساب المتجر اللي فيه لعبتك وشغّلها.','اقفل أي برامج وتابات تانية أثناء اللعب، وده من توصيات Boosteroid نفسها.']},
+{id:'luna',name:'Amazon Luna',
+ country:c=>LUNA.includes(c)?['yes','في قايمة أمازون لدول البث السحابي (بشرط عضوية Prime من نفس البلد)']:['no','مش في قايمة أمازون لدول البث السحابي'],
+ device:d=>'check',devNote:'أنا مقدرتش أراجع قايمة الأجهزة الرسمية لـ Luna. راجع صفحة أمازون.',
+ min:null,mid:null,speedNote:'مش متأكد من رقم رسمي. راجع أمازون.',
+ buy:'متضمّنة مع عضوية Prime في الدول المدعومة (حسب إعلان أمازون في أكتوبر 2026). مفيش شراء لعبة بعينها هنا لازم.',
+ price:'مش هكتب سعر: أمازون بتقول Luna مضمّنة مع Prime. راجع سعر Prime في بلدك.',
+ games:'ألعاب من كتالوج Luna بس. مش هتشغّل مكتبتك من Steam.',
+ gameFor:o=>({none:'ok',f2p:'ok',pcstore:'no',gamepass:'no',ps:'no'}[o]),
+ links:[['الدول المدعومة','https://www.amazon.com/gp/help/customer/display.html?nodeId=TXHVI0WFpYnGXsA0Gm']],
+ steps:['اتأكد إن بلدك ومكان عضوية Prime في القايمة الرسمية.','سجّل دخول بحساب أمازون عليه Prime.','افتح Luna من المتصفح أو من التطبيق حسب جهازك.','اختار لعبة من الكتالوج واضغط تشغيل.']},
+{id:'ps',name:'PlayStation Plus Premium (بث سحابي)',
+ country:c=>PS.includes(c)?['yes','في قايمة سوني الرسمية لدول البث السحابي']:['no','مش في قايمة سوني الرسمية لدول البث السحابي'],
+ device:d=>({win:'ended'}[d]||'no'),devNote:'سوني بتقول البث السحابي على PS5 وعلى جهاز PlayStation Portal. تطبيق PS Plus على ويندوز بيتقفل في ١٠-١١ ديسمبر 2026 (إشعار سوني بيقول ١١ ديسمبر، والصحافة كتبت ١٠). مفيش بث سحابي على الماك ولا الموبايل ولا المتصفح.',
+ min:5,mid:23,speedNote:'سوني بتطلب ٥ ميجابت كحد أدنى لبدء الجلسة، و٢٣ ميجابت موصى بيها لـ 1080p.',
+ buy:'اشتراك PS Plus Premium (الشهري أو السنوي) ولعبة من كتالوج الألعاب أو لعبة رقمية بتملكها وعليها زرار Stream.',
+ price:'السعر بيتحدد في PlayStation Store لبلدك. مفيش رقم هكتبه هنا.',
+ games:'ألعاب من Game Catalog و Classics Catalog وألعاب PS5 رقمية مختارة بتملكها. مش كل الألعاب.',
+ gameFor:o=>({ps:'good',none:'ok',f2p:'ok',pcstore:'no',gamepass:'no'}[o]),
+ links:[['صفحة البث السحابي','https://www.playstation.com/en-us/ps5-game-cloud-streaming/'],['إشعار وقف تطبيق ويندوز','https://www.playstation.com/en-ae/support/important-notice/']],
+ steps:['اتأكد من بلدك في القايمة الرسمية (الرابط في الكارت).','لو عايز تلعب على كمبيوتر: تطبيق PS Plus على ويندوز بيتقفل في ديسمبر 2026، فمفيش بث سحابي ليه بعد كده.','الخيار اللي بيفضل على الكمبيوتر هو Remote Play من جهاز PS5 اللي عندك (ده مش بث سحابي). شوف الأداة التانية "playstation-remote-play-assistant".','على موبايل: مفيش بث سحابي من PS Plus. ممكن بس Remote Play من جهاز PS5 عندك.']}];
+function evaluate(ctx){const res=SVC.map(s=>{const [cs,cnote]=s.country(ctx.country);const dv=s.device(ctx.dev);const gf=s.gameFor(ctx.own);
+ let sp='unknown';if(s.min!=null){sp=ctx.mbps>=s.mid?'good':ctx.mbps>=s.min?'min':'low'}
+ let level='ok';if(cs==='no'||dv==='no')level='no';else if(cs!=='yes'||dv==='check'||dv==='ended')level='maybe';
+ if(level==='ok'&&sp==='low')level='maybe';if(level==='ok'&&gf==='no')level='maybe';
+ if(ctx.conn==='mobile'&&level==='ok')level='maybe';
+ return{svc:s,cs,cnote,dv,gf,sp,level}});
+ const order={ok:0,maybe:1,no:2};res.sort((a,b)=>order[a.level]-order[b.level]);return res}
+//CORE-END
+const LV={ok:'ينفع',maybe:'ممكن بشروط',no:'مش هينفع'};
+function run(){const ctx={game:$('#game').value.trim(),own:$('#own').value,dev:$('#dev').value,country:$('#country').value,mbps:+$('#mbps').value||0,conn:$('#conn').value};const r=evaluate(ctx);$('#out').style.display='block';
+ const ok=r.filter(x=>x.level==='ok').length,mb=r.filter(x=>x.level==='maybe').length;
+ $('#sum').textContent=(ARAB[ctx.country]||ctx.country)+' + '+DEVICES[ctx.dev]+': '+(ok?ok+' خدمة ينفع تشتغل رسميًا':'مفيش خدمة مؤكدة رسميًا')+(mb?'، و'+mb+' ممكن بشروط (اقرا الكروت)':'')+'.'+(ctx.mbps<15?' سرعة النت أقل من ١٥ ميجابت: الجودة هتكون محدودة في أغلب الخدمات.':'');
+ $('#own-note').textContent=ctx.game?'اللعبة اللي بتدوّر عليها: «'+ctx.game+'». الأداة ما تعرفش إن كانت موجودة عند كل خدمة، دوّر عليها في كتالوج الخدمة من الروابط تحت.':'';
+ const sp={good:'سرعتك كفاية',min:'سرعتك على الحد الأدنى بس (الجودة محدودة)',low:'سرعتك أقل من الحد الأدنى',unknown:'مفيش رقم رسمي أقدر أقارن بيه'};
+ const dv={yes:'الجهاز مدعوم',check:'مش متأكد من دعم جهازك: راجع الرابط',no:'جهازك غير مدعوم عند الخدمة دي',ended:'تطبيق الكمبيوتر بيتقفل في ديسمبر 2026'};
+ const gf={good:'نوع لعبتك مناسب للخدمة',ok:'ممكن حسب الكتالوج',no:'نوع لعبتك (مصدرها) مش بيتشغّل على الخدمة دي'};
+ const cs={yes:'متاحة رسميًا',partner:'متاحة عن طريق شريك',unclear:'غير مؤكد',no:'مش متاحة رسميًا'};
+ $('#cards').innerHTML=r.map(x=>'<div class="card svc '+x.level+'"><h2>'+esc(x.svc.name)+'<span class="badge '+x.level+'">'+LV[x.level]+'</span></h2>'+
+  '<div class="row"><b>البلد</b><span>'+cs[x.cs]+': '+esc(x.cnote)+'</span></div>'+
+  '<div class="row"><b>جهازك</b><span>'+dv[x.dv]+'. '+esc(x.svc.devNote)+'</span></div>'+
+  '<div class="row"><b>النت</b><span>'+sp[x.sp]+'. '+esc(x.svc.speedNote)+(ctx.conn==='mobile'?' داتا الموبايل بتزوّد التأخير وبتستهلك باقتك بسرعة.':ctx.conn==='wifi24'?' واي فاي 2.4GHz غالبًا بيقطّع، والأفضل كابل أو 5GHz.':'')+'</span></div>'+
+  '<div class="row"><b>اشتراك ولا شراء</b><span>'+esc(x.svc.buy)+'</span></div>'+
+  '<div class="row"><b>الأسعار</b><span>'+esc(x.svc.price)+'</span></div>'+
+  '<div class="row"><b>الألعاب</b><span>'+esc(x.svc.games)+' ('+gf[x.gf]+')</span></div>'+
+  '<details><summary>خطوات الإعداد</summary><ol>'+x.svc.steps.map(s=>'<li>'+esc(s)+'</li>').join('')+'</ol><p style="font-size:13px;color:var(--mut)">الخطوات دي ملخص عام. شاشات الخدمات بتتغير، فاتبع الصفحة الرسمية.</p></details>'+
+  '<div class="src">'+x.svc.links.map(l=>esc(l[0])+': <a href="'+l[1]+'" target="_blank" rel="noopener">'+l[1]+'</a>').join('<br>')+'</div></div>').join('')}
+$('#chk').textContent=CHECKED;
+$('#country').innerHTML=allCountries().map(c=>'<option value="'+esc(c)+'">'+esc(ARAB[c]?ARAB[c]+' ('+c+')':c)+'</option>').join('');
+function defaults(){$('#country').value='Egypt';$('#dev').value='win';$('#mbps').value=30;$('#conn').value='wired';$('#own').value='pcstore';$('#game').value=''}
+$('#go').onclick=run;$('#reset').onclick=()=>{defaults();run()};defaults();
+if(location.hash==='#demo'){$('#game').value='لعبة أكشن مثال';run()}if(location.hash==='#loaded'){$('#game').value='لعبة أكشن مثال'}
+</script></body></html>
